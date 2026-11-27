@@ -4,7 +4,7 @@ A front-end clone of Reddit's home feed, built with plain HTML, CSS and JavaScri
 
 **[Try it live](https://beemo12.github.io/Reddit-Clone/)**
 
-<!-- Add a screenshot: drag an image into this file on GitHub -->
+<img width="1892" height="915" alt="reddit clone" src="https://github.com/user-attachments/assets/c05c7106-44b3-4bb6-8df6-cd8d3ab7fc15" />
 
 ## Features
 

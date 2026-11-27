@@ -1,0 +1,9 @@
+{
+  "name": "reddit-clone",
+  "version": "1.0.0",
+  "description": "A front-end Reddit clone with voting, sorting, search and infinite scrolling.",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

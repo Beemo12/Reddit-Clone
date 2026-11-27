@@ -3,86 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>reddit: the front page of the internet</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Reddit clone</title>
+    <meta name="description" content="A front-end Reddit clone with voting, sorting, search and infinite scrolling.">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="header">
         <div class="header-left">
-            <a href="#" class="reddit-logo">
-                <div class="logo-icon">r</div>
+            <a href="./" class="reddit-logo">
+                <div class="logo-icon" aria-hidden="true">r</div>
                 reddit
             </a>
         </div>
         <div class="search-container">
-            <input type="text" class="search-input" placeholder="Search Reddit">
+            <input type="search" id="search" class="search-input" placeholder="Search posts" aria-label="Search posts">
         </div>
         <div class="header-right">
-            <a href="#" class="btn btn-outline">Log In</a>
-            <a href="#" class="btn btn-filled">Sign Up</a>
+            <button class="btn btn-outline" data-demo>Log In</button>
+            <button class="btn btn-filled" data-demo>Sign Up</button>
         </div>
     </header>
 
     <div class="main-container">
         <main class="content">
-            <div class="sort-bar">
-                <button class="sort-option active">Best</button>
-                <button class="sort-option">Hot</button>
-                <button class="sort-option">New</button>
-                <button class="sort-option">Top</button>
-                <button class="sort-option">Rising</button>
+            <div class="sort-bar" role="group" aria-label="Sort posts">
+                <button class="sort-option active" data-sort="best" aria-pressed="true">Best</button>
+                <button class="sort-option" data-sort="hot" aria-pressed="false">Hot</button>
+                <button class="sort-option" data-sort="new" aria-pressed="false">New</button>
+                <button class="sort-option" data-sort="top" aria-pressed="false">Top</button>
+                <button class="sort-option" data-sort="rising" aria-pressed="false">Rising</button>
             </div>
-            <div class="posts-container" id="posts-container">
+            <div class="filter-bar" id="filter-bar" hidden>
+                <span id="filter-text"></span>
+                <button class="btn btn-outline btn-small" id="clear-filter">Show all posts</button>
             </div>
-            <div class="loading" id="loading">Loading more posts...</div>
+            <div class="posts-container" id="posts-container"></div>
+            <p class="empty" id="empty" hidden></p>
+            <div class="loading" id="loading" aria-live="polite">Loading more posts...</div>
+            <div id="sentinel" aria-hidden="true"></div>
         </main>
 
         <aside class="sidebar">
             <div class="sidebar-card">
-                <div class="sidebar-header">Popular Communities</div>
-                <div class="sidebar-content">
-                    <a href="#" class="community-item">
-                        <div class="community-icon">A</div>
-                        <div>r/AskReddit</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">F</div>
-                        <div>r/funny</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">G</div>
-                        <div>r/gaming</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">P</div>
-                        <div>r/pics</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">S</div>
-                        <div>r/science</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">W</div>
-                        <div>r/worldnews</div>
-                    </a>
-                    <a href="#" class="community-item">
-                        <div class="community-icon">T</div>
-                        <div>r/todayilearned</div>
-                    </a>
-                </div>
+                <h2 class="sidebar-header">Popular communities</h2>
+                <div class="sidebar-content" id="communities"></div>
             </div>
 
             <div class="sidebar-card">
-                <div class="sidebar-header">Home</div>
+                <h2 class="sidebar-header">Home</h2>
                 <div class="sidebar-content">
-                    <p style="font-size: 14px; margin-bottom: 12px;">Your personal Reddit frontpage. Come here to check in with your favorite communities.</p>
-                    <a href="#" class="btn btn-filled" style="width: 100%; text-align: center; display: block; margin-bottom: 8px;">Create Post</a>
-                    <a href="#" class="btn btn-outline" style="width: 100%; text-align: center; display: block;">Create Community</a>
+                    <p class="sidebar-text">Your personal Reddit front page. Come here to check in with your favourite communities.</p>
+                    <button class="btn btn-filled btn-block" id="open-create">Create Post</button>
                 </div>
             </div>
+
+            <p class="disclaimer">A front-end practice project. Not affiliated with Reddit; all posts are made up.</p>
         </aside>
     </div>
 
-    <script src="script.js"></script>
+    <dialog class="dialog" id="create-dialog" aria-labelledby="create-title">
+        <form method="dialog" id="create-form">
+            <h2 id="create-title">Create a post</h2>
+            <label class="field">Community
+                <select id="create-sub" required></select>
+            </label>
+            <label class="field">Title
+                <input id="create-post-title" required maxlength="300">
+            </label>
+            <label class="field">Text (optional)
+                <textarea id="create-text" rows="4"></textarea>
+            </label>
+            <div class="dialog-actions">
+                <button class="btn btn-outline" value="cancel" formnovalidate>Cancel</button>
+                <button class="btn btn-filled" value="post" id="submit-post">Post</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
